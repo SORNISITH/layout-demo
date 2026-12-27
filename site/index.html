@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout demo</title>
+<link rel="icon" href="data:,">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:.5rem;text-align:center;background:#f1f1f1;color:#222;font:1rem/1.5 ui-monospace,monospace;padding:1rem}h1{font-size:1.4rem;margin:0}p{margin:0;max-width:34rem}</style>
+</head>
+<body>
+<h1>Layout demo</h1>
+<p id="state" role="status">Loading the app into your browser, about @SIZE@ MB. This happens only once.</p>
+<noscript><p>Please turn on JavaScript.</p></noscript>
+<script>
+(async () => {
+  try {
+    if (!navigator.serviceWorker) throw new Error('This browser cannot run the demo. A private window or an old browser does not allow it.');
+    const base = '/' + location.pathname.split('/')[1] + '/';
+    await navigator.serviceWorker.register(base + 'sw.js', { scope: base, updateViaCache: 'none' });
+    await navigator.serviceWorker.ready;
+    location.reload();
+  } catch (error) { document.getElementById('state').textContent = 'The demo did not start: ' + error.message; }
+})();
+</script>
+</body>
+</html>

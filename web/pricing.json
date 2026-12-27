@@ -1,0 +1,12 @@
+{
+  "title": "Pricing",
+  "nodes": [
+    {"type": "navigation", "flow": "row", "keep": true, "padY": 14, "padX": 24, "gap": 20, "nodes": [{"type": "link", "text": "Home", "href": "#"}, {"type": "link", "text": "Prices", "href": "#plans"}]},
+    {"type": "frame", "name": "intro", "padY": 48, "padX": 24, "gap": 12, "nodes": [{"type": "heading", "text": "Simple prices"}, {"type": "text", "text": "Start free. Pay when your team grows."}]},
+    {"type": "frame", "name": "plans", "flow": "grid", "columns": 3, "gap": 20, "padY": 24, "padX": 24, "nodes": [
+      {"type": "frame", "back": "panel", "border": true, "padY": 24, "padX": 24, "gap": 10, "nodes": [{"type": "heading", "text": "Free"}, {"type": "text", "text": "One person"}, {"type": "button", "text": "Start"}]},
+      {"type": "frame", "back": "panel", "border": true, "padY": 24, "padX": 24, "gap": 10, "nodes": [{"type": "heading", "text": "Team"}, {"type": "text", "text": "Up to ten people"}, {"type": "button", "text": "Choose"}]},
+      {"type": "frame", "back": "panel", "border": true, "padY": 24, "padX": 24, "gap": 10, "nodes": [{"type": "heading", "text": "Company"}, {"type": "text", "text": "No limit"}, {"type": "button", "text": "Ask us"}]}
+    ]}
+  ]
+}
