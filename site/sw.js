@@ -1,7 +1,8 @@
 // Answers every request of the pages with the Go app, there is no server.
 importScripts('files.js', 'wasm_exec.js');
 const base = new URL(registration.scope).pathname.replace(/\/$/, ''), name = base + ' @VERSION@';
-const own = ['sw.js', 'files.js', 'wasm_exec.js', 'app.bin', 'licenses.txt'].map(file => base + '/' + file);
+const own = ['sw.js', 'files.js', 'wasm_exec.js', 'app.bin', 'licenses.txt'].map(file => base + '/' + file).concat('/official.js');
+const marked = /\/(start|layout-dev|studio|settings-dev)$/, mark = '<script src="/official.js" defer></script>';
 
 let app;
 const start = () => app ??= (async () => {
@@ -20,7 +21,8 @@ async function answer(request) {
     const handle = await start(), url = new URL(request.url), body = new Uint8Array(await request.arrayBuffer());
     const [status, headers, out] = await new Promise(done => handle(request.method, url.pathname + url.search, request.headers.get('Content-Type') ?? '', body, (...all) => done(all)));
     await saved.save();
-    return new Response([204, 304].includes(status) ? null : out, { status, headers });
+    const page = status === 200 && marked.test(url.pathname) ? new Blob([out, mark]) : out;
+    return new Response([204, 304].includes(status) ? null : page, { status, headers });
   } catch (error) {
     return Response.json({ error: 'The app in your browser has a problem: ' + error.message }, { status: 503 });
   }
