@@ -4,6 +4,9 @@ const base = new URL(registration.scope).pathname.replace(/\/$/, ''), name = bas
 const own = ['sw.js', 'files.js', 'wasm_exec.js', 'app.bin', 'licenses.txt'].map(file => base + '/' + file).concat('/official.js');
 const marked = /\/(start|layout-dev|studio|settings-dev)$/, mark = '<script src="/official.js" defer></script>';
 
+// the layout editor opens the shop first, later the page you used last
+const shopFirst = `<script>if (localStorage.nzLayoutSite !== '${base}') { localStorage.nzLayoutSite = '${base}'; localStorage.nzLayoutPage = '${base}/shop/popular'; }</script>`;
+
 let app;
 const start = () => app ??= (async () => {
   await saved.load();
@@ -21,7 +24,8 @@ async function answer(request) {
     const handle = await start(), url = new URL(request.url), body = new Uint8Array(await request.arrayBuffer());
     const [status, headers, out] = await new Promise(done => handle(request.method, url.pathname + url.search, request.headers.get('Content-Type') ?? '', body, (...all) => done(all)));
     await saved.save();
-    const page = status === 200 && marked.test(url.pathname) ? new Blob([out, mark]) : out;
+    const first = status === 200 && url.pathname === base + '/layout-dev' ? new TextDecoder().decode(out).replace('<script', () => shopFirst + '<script') : out;
+    const page = status === 200 && marked.test(url.pathname) ? new Blob([first, mark]) : out;
     return new Response([204, 304].includes(status) ? null : page, { status, headers });
   } catch (error) {
     return Response.json({ error: 'The app in your browser has a problem: ' + error.message }, { status: 503 });
