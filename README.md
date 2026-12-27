@@ -18,7 +18,7 @@ go run .                   # the same app with a server: http://localhost:8090/l
 | Argument of `build.sh` | Default |
 | --- | --- |
 | folder | `public` |
-| first page | `/start`; `/layout-dev`, `/studio`, `/shop/` |
+| first page | `/start`; `/layout-dev`, `/studio`, `/settings-dev`, `/shop/` |
 
 ## Custom
 
@@ -34,7 +34,9 @@ err := myui.New(myui.Config{Router: a.Group(base + "/my")}).Init()
 
 | File | Does |
 | --- | --- |
-| `app.go` `shop.go` | the app with [layout-ui](https://github.com/SORNISITH/layout-ui), [layout-module-app](https://github.com/SORNISITH/layout-module-app), [ui-studio](https://github.com/SORNISITH/ui-studio) and [storefront-ui](https://github.com/SORNISITH/storefront-ui) |
+| `app.go` `shop.go` | the app with [layout-ui](https://github.com/SORNISITH/layout-ui), [layout-module-app](https://github.com/SORNISITH/layout-module-app), [ui-studio](https://github.com/SORNISITH/ui-studio) [storefront-ui](https://github.com/SORNISITH/storefront-ui), [settings-api](https://github.com/SORNISITH/settings-api) and [dev-ui](https://github.com/SORNISITH/dev-ui) |
+| `demo.go` | starts the app again after a change on `/settings-dev` |
+| `web/monitor.html` | the page of [monitor-api](https://github.com/SORNISITH/monitor-api) with example data |
 | `main_js.go` | gives the app to JavaScript, built as WebAssembly |
 | `site/sw.js` | a service worker: sends every request of the pages to the app |
 | `site/files.js` | the files of the app, saved in IndexedDB |

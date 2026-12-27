@@ -14,7 +14,7 @@ import (
 func main() {
 	gin.DefaultWriter = bytes.NewBuffer(nil)
 	page := js.Global().Get("page")
-	a, err := newApp(page.Get("base").String(), page.Get("start").String(), "/data")
+	a, err := newDemo(page.Get("base").String(), page.Get("start").String(), "/data")
 	if err != nil {
 		log.Fatal(err)
 	}

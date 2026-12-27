@@ -9,7 +9,7 @@ import (
 
 // main [Private]: the same app without a browser build, on http://localhost:8090/layout-demo/
 func main() {
-	a, err := newApp("/layout-demo", "/start", "data")
+	a, err := newDemo("/layout-demo", "/start", "data")
 	if err != nil {
 		log.Fatal(err)
 	}

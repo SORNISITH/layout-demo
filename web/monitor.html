@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitor</title>
+<style>:where(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table){--c-panel:var(--panel,var(--nz-panel,#fff));--c-head:var(--head,var(--nz-head,#e9e9e9));--c-line:var(--line,var(--nz-line,#c8c8c8));--c-text:var(--text,var(--nz-text,#222));--c-muted:var(--muted,var(--nz-muted,#636363));--c-primary:var(--primary,var(--nz-primary,#1f5fa8));--c-on:var(--on,var(--nz-on-primary,#fff));--c-look:var(--c-primary);box-sizing:border-box}
+:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).good{--c-look:var(--good,var(--nz-good,#1a7f37))}:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).bad{--c-look:var(--bad,var(--nz-bad,#c0392b))}:is(.nz-button,.nz-field,.nz-card,.nz-product,.nz-badge,.nz-message,.nz-table).warn{--c-look:var(--warn,var(--nz-warn,#8a5a00))}
+.nz-button{display:inline-block;width:fit-content;padding:9px 18px;font:inherit;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-button:hover{border-color:var(--c-look)}.nz-button.bad{color:var(--c-look);border-color:var(--c-look)}
+.nz-button.primary{color:var(--c-on);background:var(--c-primary);border-color:var(--c-primary)}.nz-button.primary:hover{filter:brightness(1.08)}.nz-button:disabled{opacity:.55;cursor:default}
+.nz-field{display:grid;align-content:start;gap:5px;font-size:14px;font-weight:600;color:var(--c-text)}
+.nz-field input,.nz-field select,.nz-field textarea{box-sizing:border-box;width:100%;padding:9px 12px;font:inherit;font-size:16px;font-weight:400;color:var(--c-text);background:var(--c-panel);border:1px solid color-mix(in srgb,var(--c-text) 45%,var(--c-panel));border-radius:var(--nz-round,0)}
+.nz-button:focus-visible,.nz-field :focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.nz-card{display:grid;gap:8px;padding:16px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-card h3,.nz-card p{margin:0;overflow-wrap:break-word}.nz-card h3{font-size:18px;line-height:1.25}.nz-card p{color:var(--c-muted)}
+.nz-product{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line));border-radius:var(--nz-round,0);box-shadow:var(--nz-shadow,none)}
+.nz-product .picture{position:relative;aspect-ratio:1;margin-bottom:4px;overflow:hidden;background:var(--c-head)}.nz-product img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nz-product .hover{opacity:0;transition:opacity .2s}
+.nz-product h3,.nz-product p{margin:0;overflow-wrap:break-word}.nz-product h3{font-size:16px;line-height:1.3}.nz-product h3 a{color:inherit;text-decoration:none}.nz-product h3 a::after{content:"";position:absolute;inset:0;z-index:1}.nz-product h3 a:focus-visible{outline:0}.nz-product h3 a:focus-visible::after{outline:2px solid var(--c-primary);outline-offset:2px}
+.nz-product .nz-button{position:relative;z-index:2;width:100%;margin-top:auto}
+@media(hover:hover){.nz-product:hover .hover{opacity:1}.nz-product:hover h3 a{text-decoration:underline}}@media(prefers-reduced-motion:reduce){.nz-product .hover{transition:none}}
+.nz-badge{display:inline-block;width:fit-content;padding:3px 11px;font-size:13px;font-weight:600;color:var(--c-look);background:color-mix(in srgb,var(--c-look) 13%,var(--c-panel));border-radius:var(--nz-round,0)}
+.nz-message{margin:0;padding:10px 14px;color:var(--c-text);background:color-mix(in srgb,var(--c-look) 9%,var(--c-panel));border:0 solid var(--c-look);border-inline-start-width:4px;border-radius:var(--nz-round,0)}
+.nz-scroll{overflow-x:auto}.nz-table{width:100%;border-collapse:collapse;font-size:15px;color:var(--c-text);background:var(--c-panel);border:var(--nz-border,1px solid var(--c-line))}
+.nz-table th,.nz-table td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--c-line)}.nz-table th{font-weight:600;color:var(--c-muted);background:var(--c-head)}
+</style>
+<style>
+:root{color-scheme:var(--nz-scheme,light dark);--line:var(--nz-line,light-dark(#c8c8c8,#3a434e));--muted:var(--nz-muted,light-dark(#636363,#9aa4b0));--bad:var(--nz-bad,light-dark(#c0392b,#f08a7c))}
+body{margin:0;background:var(--nz-bg,light-dark(#f2f2f2,#14181d));color:var(--nz-text,light-dark(#222,#dfe4ea));font:13px/1.45 var(--nz-font,Iosevka,ui-monospace,Menlo,Consolas,monospace)}
+header,main{max-width:1200px;margin:auto;padding:12px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline}h1{margin:0 auto 0 0;font-size:18px}h2{margin:0 0 8px;font-size:14px}
+header a{color:var(--nz-primary,light-dark(#1f5fa8,#7db3ee))}header a[aria-current]{color:inherit;font-weight:bold;text-decoration:none}
+section{margin-bottom:12px;padding:12px;background:var(--nz-panel,light-dark(#fff,#1b2027));border:var(--nz-border,1px solid var(--line));border-radius:var(--nz-round,0);overflow-x:auto}
+dl{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}dt{color:var(--muted)}dd{margin:0;font-size:20px;font-variant-numeric:tabular-nums}
+.nz-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bad{color:var(--bad);font-weight:bold}
+summary{cursor:pointer;overflow-wrap:anywhere}pre{max-height:20rem;margin:8px 0 0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+p{margin:0;color:var(--muted)}td{vertical-align:top}.nz-table th:first-child{min-width:14rem}
+</style>
+</head>
+<body>
+<header part="heading"><h1>Monitor</h1>
+<a href="?days=1">Today</a><a href="?days=7" aria-current="page">7 days</a><a href="?days=30">30 days</a></header>
+<main>
+<p style="margin-bottom:12px">Example data: the real monitor-api saves its numbers in a SQL database, and this demo has none.</p>
+<section part="numbers"><dl>
+<div><dt>Requests</dt><dd>4820</dd></div>
+<div><dt>Failed</dt><dd class="bad">3</dd></div>
+<div><dt>Kinds of errors</dt><dd class="bad">2</dd></div>
+</dl></section>
+<section part="problems"><h2>Errors, newest first</h2>
+<table class="nz-table"><thead><tr><th>Error</th><th class="num">Times</th><th class="num">First</th><th class="num">Last</th></tr></thead><tbody>
+<tr><td><details><summary>mail: the server did not answer</summary><pre>to=user@example.com try=3</pre></details></td><td class="num">2</td><td class="num">2026-12-26 16:30</td><td class="num">2026-12-27 16:30</td></tr>
+<tr><td><details><summary>panic: division by zero</summary><pre>path=/shop/p/:slug
+main.price(...)
+	shop.go:41</pre></details></td><td class="num">1</td><td class="num">2026-12-25 08:56</td><td class="num">2026-12-25 08:56</td></tr>
+</tbody></table></section>
+<section part="pages"><h2>Pages, slowest first</h2>
+<table class="nz-table"><thead><tr><th>Page</th><th class="num">Average</th><th class="num">Slowest</th><th class="num">Requests</th><th class="num">Too slow</th><th class="num">Failed</th></tr></thead><tbody>
+<tr><td>GET /shop/search</td><td class="num">420 ms</td><td class="num">1840 ms</td><td class="num">310</td><td class="num">6</td><td class="num">0</td></tr>
+<tr><td>GET /shop/p/:slug</td><td class="num">38 ms</td><td class="num">610 ms</td><td class="num">1450</td><td class="num">0</td><td class="num bad">1</td></tr>
+<tr><td>GET /shop/</td><td class="num">21 ms</td><td class="num">240 ms</td><td class="num">3060</td><td class="num">0</td><td class="num bad">2</td></tr>
+</tbody></table></section>
+</main>
+</body>
+</html>

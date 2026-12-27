@@ -1,9 +1,13 @@
+github.com/SORNISITH/dev-ui v0.2.0 h1:qmJ2QSqVtkw33D6XavdkOB5Mtc1CoYuuyj8hXwMtlsM=
+github.com/SORNISITH/dev-ui v0.2.0/go.mod h1:5P1GbWSJSncEFUc6u5EmhmFPgUMu3IEkRz0WyT47Dzg=
 github.com/SORNISITH/kit v0.2.0 h1:9kylh7FnEl5xidJQH5qBzN/46IiaGCkeeKbmhZ1+MKM=
 github.com/SORNISITH/kit v0.2.0/go.mod h1:UgiZvg4XqvvliAgwGuzmMDu3xbmw9V/eizJyLYG305s=
 github.com/SORNISITH/layout-module-app v0.3.2 h1:d84jKYhudO0n+qFRQpSoMVCx1pxIACeuEpRZBZZrzTo=
 github.com/SORNISITH/layout-module-app v0.3.2/go.mod h1:CDzkeGmFNuVS0vZZL2FxxFHdHZjfnSTpxkn+YIXGkSY=
 github.com/SORNISITH/layout-ui v0.4.2 h1:ulmeAVyPPl4HITmOOkZPb5mN6gFmkuZ453/e/OGjcc4=
 github.com/SORNISITH/layout-ui v0.4.2/go.mod h1:1DFm7W3bPm8M0eHF/JSK9aQ36xRs7AnXUR/ptbi9QVA=
+github.com/SORNISITH/settings-api v0.3.1 h1:xnY0ZtaYvxv/wiPY//YnBBNWSPG2tNzYGjUycTTUTDk=
+github.com/SORNISITH/settings-api v0.3.1/go.mod h1:hPDjy42Gu+CNmsJYzIiY7I6b4Ioix/dt9yUisWwqWqE=
 github.com/SORNISITH/storefront-ui v0.7.2 h1:GX5zm2nsyGytYPV/PFXmBKOHjAK527wCq+Xkw1zvnjY=
 github.com/SORNISITH/storefront-ui v0.7.2/go.mod h1:jVZqQ8RKc4jYjaVdAfuViNGjZH0q8dASb6l/3ZNdrV0=
 github.com/SORNISITH/theme-ui v0.3.0 h1:gunCGS8VcNgEZ/VKs1t3p+CTRW+0lQuL9yCAYDxbTAo=

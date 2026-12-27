@@ -33,6 +33,8 @@ func TestDemo(t *testing.T) {
 	for path, want := range map[string]string{
 		"/demo/start": "pricing.json", "/demo/start.js": "fetch(", "/demo/start.css": ":root", "/demo/shop/": "Desk lamp", "/demo/shop/p/clock": "It makes no noise", "/demo/img/clock.svg": "<svg",
 		"/demo/view/pricing": "Simple prices", "/demo/layout-dev": "Layout editor", "/demo/layout-dev/cards": "<html", "/demo/studio": "Pricing",
+		"/demo/settings-dev": "storefront-ui", "/demo/monitor": "Example data",
+		"/demo/dev-tools.js": `[{"name":"Layout dev","url":"/demo/layout-dev"},{"name":"Settings dev","url":"/demo/settings-dev"},{"name":"UI studio","url":"/demo/studio"},{"name":"Monitor","url":"/demo/monitor"}]`,
 	} {
 		if !strings.Contains(call("GET", path, "", 200), want) {
 			t.Error(path, "has no", want)
@@ -80,5 +82,41 @@ func TestDemo(t *testing.T) {
 	call("POST", "/demo/reset", "", 204)
 	if text := call("GET", "/demo/start", "", 200); strings.Contains(text, "second") || strings.Contains(text, "layout.config") || !strings.Contains(call("GET", "/demo/view/pricing", "", 200), "Simple prices") {
 		t.Error("not the first state")
+	}
+}
+
+func TestSettings(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	d, err := newDemo("/demo", "/start", t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	call := func(method, path, body string, status int) string {
+		t.Helper()
+		w := httptest.NewRecorder()
+		d.ServeHTTP(w, httptest.NewRequest(method, path, strings.NewReader(body)))
+		if w.Code != status {
+			t.Fatalf("%s %s: %d, want %d: %.300s", method, path, w.Code, status, w.Body)
+		}
+		return w.Body.String()
+	}
+	save := func(values string, status int) {
+		t.Helper()
+		_, version, _ := strings.Cut(call("GET", "/demo/settings-dev", "", 200), `"version":"`)
+		version, _, _ = strings.Cut(version, `"`)
+		call("POST", "/demo/settings-dev", `{"version":"`+version+`","values":{"storefront-ui":`+values+`}}`, status)
+	}
+	save(`{"Theme":"wrong"}`, 400)
+	save(`{"Title":"Sok Shop"}`, 200)
+	save(`{"Title":"Other","Lang":"wrong"}`, 400)
+	if !strings.Contains(call("GET", "/demo/shop/", "", 200), "Sok Shop") {
+		t.Error("the title is not used, or a wrong setting changed it")
+	}
+	if _, err := newDemo("/demo", "/start", d.dir); err != nil {
+		t.Error("a wrong setting is still saved:", err)
+	}
+	call("POST", "/demo/reset", "", 204)
+	if !strings.Contains(call("GET", "/demo/shop/", "", 200), "Demo Shop") {
+		t.Error("reset keeps the settings")
 	}
 }

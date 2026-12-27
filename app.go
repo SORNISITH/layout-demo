@@ -3,7 +3,7 @@
 //	./build.sh public /start   # the demo as a static website
 //	go run .                   # the same app with a server
 //
-// Pages: /start /shop/ /view/:name /layout-dev /studio
+// Pages: /start /shop/ /view/:name /layout-dev /studio /settings-dev /monitor
 package main
 
 import (
@@ -20,8 +20,10 @@ import (
 	"slices"
 	"strings"
 
+	devui "github.com/SORNISITH/dev-ui"
 	layoutmoduleapp "github.com/SORNISITH/layout-module-app"
 	layoutui "github.com/SORNISITH/layout-ui"
+	settingsapi "github.com/SORNISITH/settings-api"
 	storefrontui "github.com/SORNISITH/storefront-ui"
 	uistudio "github.com/SORNISITH/ui-studio"
 	"github.com/gin-gonic/gin"
@@ -32,7 +34,7 @@ var web embed.FS
 
 var pages = template.Must(template.ParseFS(web, "web/*.html"))
 
-const layoutFile = "layout.config"
+const layoutFile, settingsFile = "layout.config", "app.config"
 
 // app [Private]: the demo with its files.
 type app struct {
@@ -54,13 +56,16 @@ func newApp(base, start, dir string) (*app, error) {
 	if err := os.MkdirAll(a.file("designs"), 0o755); err != nil {
 		return nil, err
 	}
+	// Everybody may use the tools: the files are in the browser of the visitor.
+	allow := func(*gin.Context) bool { return true }
+	if err := devui.New(devui.Config{Router: a.Engine, Dev: true, Prefix: base + "/dev-tools.js", Allow: allow, Tools: []devui.Tool{{Name: "Monitor", URL: base + "/monitor"}}}).Init(); err != nil {
+		return nil, err
+	}
 
 	a.layout = layoutui.New(layoutui.Config{Router: a.Engine, File: a.file(layoutFile), Theme: "light"})
 	if err := a.layout.Init(); err != nil {
 		return nil, err
 	}
-	// Everybody may use the editors: the files are in the browser of the visitor.
-	allow := func(*gin.Context) bool { return true }
 	err := layoutmoduleapp.New(layoutmoduleapp.Config{Router: a.Engine, Layout: a.layout, Dev: true, Prefix: base + "/layout-dev", Allow: allow, UI: []string{base + "/view/pricing"}}).Init()
 	if err != nil {
 		return nil, err
@@ -69,9 +74,15 @@ func newApp(base, start, dir string) (*app, error) {
 	if err := a.studio.Init(); err != nil {
 		return nil, err
 	}
-	if err := storefrontui.New(shop(a.Group(base+"/shop"), base)).Init(); err != nil {
+	settings := settingsapi.New(settingsapi.Config{Router: a.Engine, Dev: true, File: a.file(settingsFile), Prefix: base + "/settings-dev", Allow: allow})
+	config := shop(a.Group(base+"/shop"), base)
+	if err := settings.Read("storefront-ui", &config, "Title", "Description", "Lang", "Currency", "Theme", "Scale", "CSS"); err != nil {
 		return nil, err
 	}
+	if err := errors.Join(settings.Init(), storefrontui.New(config).Init()); err != nil {
+		return nil, err
+	}
+	a.GET(base+"/monitor", asset("web/monitor.html", "text/html; charset=utf-8"))
 	a.GET(base+"/start", a.handleStart)
 	a.GET(base+"/start.css", asset("web/start.css", "text/css; charset=utf-8"))
 	a.GET(base+"/start.js", asset("web/start.js", "text/javascript; charset=utf-8"))
@@ -106,7 +117,9 @@ type fixedWriter struct {
 
 // Write [Public]: sends one part of the page.
 func (w *fixedWriter) Write(data []byte) (int, error) {
-	_, err := w.ResponseWriter.Write(bytes.ReplaceAll(data, w.started, []byte("0")))
+	text := bytes.ReplaceAll(data, w.started, []byte("0"))
+	// demo.go starts the app again after each change
+	_, err := w.ResponseWriter.Write(bytes.Replace(text, []byte("The app still runs with the old settings. Stop it and start it again."), []byte("The demo uses the new settings now. Open the shop to see them."), 1))
 	return len(data), err
 }
 
@@ -262,6 +275,9 @@ func (a *app) handleReset(c *gin.Context) {
 	var err error
 	for _, f := range a.files() {
 		err = errors.Join(err, os.Remove(a.find(f.Name)))
+	}
+	if gone := os.Remove(a.file(settingsFile)); !errors.Is(gone, fs.ErrNotExist) {
+		err = errors.Join(err, gone)
 	}
 	if err = errors.Join(err, a.example()); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
