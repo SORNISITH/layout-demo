@@ -7,7 +7,7 @@ require (
 	github.com/SORNISITH/layout-module-app v0.3.2
 	github.com/SORNISITH/layout-ui v0.4.2
 	github.com/SORNISITH/settings-api v0.3.1
-	github.com/SORNISITH/storefront-ui v0.19.3
+	github.com/SORNISITH/storefront-ui v0.19.4
 	github.com/SORNISITH/ui-studio v0.1.4
 	github.com/gin-gonic/gin v1.13.0
 )
