@@ -7,7 +7,7 @@ require (
 	github.com/SORNISITH/layout-module-app v0.3.2
 	github.com/SORNISITH/layout-ui v0.4.2
 	github.com/SORNISITH/settings-api v0.3.1
-	github.com/SORNISITH/storefront-ui v0.7.2
+	github.com/SORNISITH/storefront-ui v0.18.0
 	github.com/SORNISITH/ui-studio v0.1.4
 	github.com/gin-gonic/gin v1.12.0
 )
@@ -44,4 +44,5 @@ require (
 	golang.org/x/sys v0.41.0 // indirect
 	golang.org/x/text v0.34.0 // indirect
 	google.golang.org/protobuf v1.36.10 // indirect
+	rsc.io/qr v0.2.0 // indirect
 )
