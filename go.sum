@@ -8,8 +8,8 @@ github.com/SORNISITH/layout-ui v0.4.2 h1:ulmeAVyPPl4HITmOOkZPb5mN6gFmkuZ453/e/OG
 github.com/SORNISITH/layout-ui v0.4.2/go.mod h1:1DFm7W3bPm8M0eHF/JSK9aQ36xRs7AnXUR/ptbi9QVA=
 github.com/SORNISITH/settings-api v0.3.1 h1:xnY0ZtaYvxv/wiPY//YnBBNWSPG2tNzYGjUycTTUTDk=
 github.com/SORNISITH/settings-api v0.3.1/go.mod h1:hPDjy42Gu+CNmsJYzIiY7I6b4Ioix/dt9yUisWwqWqE=
-github.com/SORNISITH/storefront-ui v0.19.0 h1:499MOxWiRy0d7/wdc0ROtcTsSZ/h9bymQVK4JkBLLA8=
-github.com/SORNISITH/storefront-ui v0.19.0/go.mod h1:4oBiSS0hDLQVj5s3SfApsh+dKt+zk2IOghWYjNSMGy8=
+github.com/SORNISITH/storefront-ui v0.19.1 h1:J/Q7pia4Mh0gHiYQJy3mAmvvB35R7CWbodqFkImXqa0=
+github.com/SORNISITH/storefront-ui v0.19.1/go.mod h1:4oBiSS0hDLQVj5s3SfApsh+dKt+zk2IOghWYjNSMGy8=
 github.com/SORNISITH/theme-ui v0.3.0 h1:gunCGS8VcNgEZ/VKs1t3p+CTRW+0lQuL9yCAYDxbTAo=
 github.com/SORNISITH/theme-ui v0.3.0/go.mod h1:GgapX78NH5zBhH3c02I5LugyZunXxAb2IAs/Tai2MJw=
 github.com/SORNISITH/ui-studio v0.1.4 h1:Dw4SNl3suWRbwh05Yf1bpBWbagywwbGNKzm2xaPEzN4=
